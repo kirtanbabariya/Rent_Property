@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent-A-House Project Documentation</title>
+    <style>
+        @page {
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        h4 {
+            color: #666;
+            margin-top: 15px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border-left: 4px solid #3498db;
+        }
+        pre code {
+            color: #ecf0f1;
+            background: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .info-box {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .file-structure {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        .endpoint {
+            background-color: #e8f5e9;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #4caf50;
+        }
+        .method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .get { background-color: #61affe; color: white; }
+        .post { background-color: #49cc90; color: white; }
+        .put { background-color: #fca130; color: white; }
+        .delete { background-color: #f93e3e; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Rent-A-House Project - Complete Documentation</h1>
+    
+    <div class="section">
+        <h2>1. Project Overview</h2>
+        <p><strong>Rent-A-House</strong> (also branded as <strong>FlexNest</strong>) is a full-stack web application built with Node.js and Express.js that allows users to create, view, and manage rental property listings. The application includes user authentication, property management, reviews, comments, and contact functionality.</p>
+        
+        <div class="info-box">
+            <strong>Technology Stack:</strong>
+            <ul>
+                <li><strong>Backend:</strong> Node.js, Express.js</li>
+                <li><strong>Database:</strong> MongoDB with Mongoose ODM</li>
+                <li><strong>Frontend:</strong> EJS templating engine, HTML, CSS, Bootstrap 3</li>
+                <li><strong>Authentication:</strong> Passport.js with Local Strategy</li>
+                <li><strong>File Upload:</strong> Multer</li>
+                <li><strong>Other Libraries:</strong> Moment.js, Nodemailer, Connect-Flash</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Project Structure</h2>
+        <div class="file-structure">
+Rent-House-main/
+├── app.js                 # Main application entry point
+├── package.json           # Dependencies and scripts
+├── README.md              # Project readme
+├── middleware/
+│   └── index.js          # Custom middleware functions
+├── models/
+│   ├── user.js           # User model schema
+│   ├── house.js          # House/Property model schema
+│   ├── comment.js        # Comment model schema
+│   ├── review.js         # Review model schema
+│   └── contact.js        # Contact form model schema
+├── routes/
+│   ├── index.js          # Authentication and main routes
+│   ├── houses.js         # House CRUD routes
+│   ├── comments.js       # Comment routes
+│   └── reviews.js        # Review routes
+├── views/
+│   ├── partials/
+│   │   ├── header.ejs    # Navigation header
+│   │   └── footer.ejs    # Footer component
+│   ├── landing.ejs       # Landing page
+│   ├── register.ejs      # Registration page
+│   ├── login.ejs         # Login page
+│   ├── houses/
+│   │   ├── index.ejs     # List all houses
+│   │   ├── new.ejs       # Create new house form
+│   │   ├── show.ejs      # House details page
+│   │   └── edit.ejs      # Edit house form
+│   ├── comments/
+│   │   ├── new.ejs       # Create comment form
+│   │   └── edit.ejs      # Edit comment form
+│   ├── reviews/
+│   │   ├── index.ejs     # List reviews
+│   │   ├── new.ejs       # Create review form
+│   │   └── edit.ejs      # Edit review form
+│   ├── users/
+│   │   └── show.ejs      # User profile page
+│   ├── contact.ejs       # Contact form
+│   ├── about.ejs         # About page
+│   ├── forgot.ejs        # Password reset request
+│   └── reset.ejs         # Password reset form
+└── public/
+    ├── stylesheets/      # CSS files
+    └── uploads/          # Uploaded images
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. Application Entry Point (app.js)</h2>
+        <h3>3.1 Configuration and Setup</h3>
+        <p>The <code>app.js</code> file is the main entry point that configures the Express application:</p>
+        
+        <h4>Key Features:</h4>
+        <ul>
+            <li><strong>Environment Variables:</strong> Uses dotenv to load environment variables</li>
+            <li><strong>Database Connection:</strong> Connects to MongoDB database "rent_a_house"</li>
+            <li><strong>View Engine:</strong> Sets EJS as the templating engine</li>
+            <li><strong>Middleware:</strong> Configures body-parser, static files, method-override, flash messages</li>
+            <li><strong>Session Management:</strong> Express-session for user sessions</li>
+            <li><strong>Passport Authentication:</strong> Local strategy for user authentication</li>
+        </ul>
+
+        <h4>Code Structure:</h4>
+        <pre><code>// Dependencies
+- express: Web framework
+- mongoose: MongoDB ODM
+- passport: Authentication middleware
+- passport-local: Local authentication strategy
+- passport-local-mongoose: User authentication plugin
+- connect-flash: Flash messages
+- method-override: HTTP method override
+- moment: Date formatting (available in templates)
+
+// Middleware Chain:
+1. Body parser (URL encoded data)
+2. Static files (public directory)
+3. Method override (_method parameter)
+4. Flash messages
+5. Session configuration
+6. Passport initialization
+7. Current user middleware (makes user available in templates)
+8. Route handlers</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>4. Database Models</h2>
+        
+        <h3>4.1 User Model (models/user.js)</h3>
+        <p>Defines the user schema with authentication capabilities:</p>
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>username</td>
+                <td>String</td>
+                <td>Unique username (required)</td>
+            </tr>
+            <tr>
+                <td>password</td>
+                <td>String</td>
+                <td>Hashed password (handled by passport-local-mongoose)</td>
+            </tr>
+            <tr>
+                <td>email</td>
+                <td>String</td>
+                <td>Unique email address (required)</td>
+            </tr>
+            <tr>
+                <td>firstName</td>
+                <td>String</td>
+                <td>User's first name</td>
+            </tr>
+            <tr>
+                <td>lastName</td>
+                <td>String</td>
+                <td>User's last name</td>
+            </tr>
+            <tr>
+                <td>avatar</td>
+                <td>String</td>
+                <td>User avatar URL</td>
+            </tr>
+            <tr>
+                <td>resetPasswordToken</td>
+                <td>String</td>
+                <td>Token for password reset</td>
+            </tr>
+            <tr>
+                <td>resetPasswordExpires</td>
+                <td>Date</td>
+                <td>Password reset token expiration</td>
+            </tr>
+        </table>
+        <p><strong>Plugin:</strong> Uses <code>passport-local-mongoose</code> for authentication methods (register, authenticate, serializeUser, deserializeUser)</p>
+
+        <h3>4.2 House Model (models/house.js)</h3>
+        <p>Defines the rental property schema:</p>
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>name</td>
+                <td>String</td>
+                <td>Property name/title</td>
+            </tr>
+            <tr>
+                <td>price</td>
+                <td>Number</td>
+                <td>Monthly rental price</td>
+            </tr>
+            <tr>
+                <td>image</td>
+                <td>String</td>
+                <td>Main image URL (backward compatibility)</td>
+            </tr>
+            <tr>
+                <td>images</td>
+                <td>[String]</td>
+                <td>Array of image URLs</td>
+            </tr>
+            <tr>
+                <td>bedrooms</td>
+                <td>Number</td>
+                <td>Number of bedrooms</td>
+            </tr>
+            <tr>
+                <td>beds</td>
+                <td>Number</td>
+                <td>Number of beds</td>
+            </tr>
+            <tr>
+                <td>bathrooms</td>
+                <td>Number</td>
+                <td>Number of bathrooms</td>
+            </tr>
+            <tr>
+                <td>location</td>
+                <td>String</td>
+                <td>Property location/address</td>
+            </tr>
+            <tr>
+                <td>description</td>
+                <td>String</td>
+                <td>Property description</td>
+            </tr>
+            <tr>
+                <td>contactName</td>
+                <td>String</td>
+                <td>Contact person name</td>
+            </tr>
+            <tr>
+                <td>contactMobile</td>
+                <td>String</td>
+                <td>Contact mobile number</td>
+            </tr>
+            <tr>
+                <td>contactEmail</td>
+                <td>String</td>
+                <td>Contact email address</td>
+            </tr>
+            <tr>
+                <td>author</td>
+                <td>Object</td>
+                <td>Author information (id, username, firstName, lastName)</td>
+            </tr>
+            <tr>
+                <td>comments</td>
+                <td>[ObjectId]</td>
+                <td>Array of comment references</td>
+            </tr>
+            <tr>
+                <td>likes</td>
+                <td>[ObjectId]</td>
+                <td>Array of user IDs who liked the property</td>
+            </tr>
+            <tr>
+                <td>reviews</td>
+                <td>[ObjectId]</td>
+                <td>Array of review references</td>
+            </tr>
+            <tr>
+                <td>rating</td>
+                <td>Number</td>
+                <td>Average rating (calculated from reviews)</td>
+            </tr>
+            <tr>
+                <td>createdAt</td>
+                <td>Date</td>
+                <td>Creation timestamp</td>
+            </tr>
+        </table>
+
+        <h3>4.3 Comment Model (models/comment.js)</h3>
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>text</td>
+                <td>String</td>
+                <td>Comment content</td>
+            </tr>
+            <tr>
+                <td>author</td>
+                <td>Object</td>
+                <td>Author info (id, username)</td>
+            </tr>
+            <tr>
+                <td>createdAt</td>
+                <td>Date</td>
+                <td>Creation timestamp</td>
+            </tr>
+        </table>
+
+        <h3>4.4 Review Model (models/review.js)</h3>
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>rating</td>
+                <td>Number</td>
+                <td>Rating (1-5, integer, required)</td>
+            </tr>
+            <tr>
+                <td>text</td>
+                <td>String</td>
+                <td>Review text content</td>
+            </tr>
+            <tr>
+                <td>author</td>
+                <td>Object</td>
+                <td>Author info (id, username)</td>
+            </tr>
+            <tr>
+                <td>house</td>
+                <td>ObjectId</td>
+                <td>Reference to House model</td>
+            </tr>
+            <tr>
+                <td>createdAt</td>
+                <td>Date</td>
+                <td>Auto-generated timestamp</td>
+            </tr>
+            <tr>
+                <td>updatedAt</td>
+                <td>Date</td>
+                <td>Auto-updated timestamp</td>
+            </tr>
+        </table>
+
+        <h3>4.5 Contact Model (models/contact.js)</h3>
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>name</td>
+                <td>String</td>
+                <td>Contact name (required)</td>
+            </tr>
+            <tr>
+                <td>email</td>
+                <td>String</td>
+                <td>Email address (required)</td>
+            </tr>
+            <tr>
+                <td>subject</td>
+                <td>String</td>
+                <td>Message subject (required)</td>
+            </tr>
+            <tr>
+                <td>message</td>
+                <td>String</td>
+                <td>Message content (required)</td>
+            </tr>
+            <tr>
+                <td>userId</td>
+                <td>ObjectId</td>
+                <td>Reference to User (required)</td>
+            </tr>
+            <tr>
+                <td>userInfo</td>
+                <td>Object</td>
+                <td>User details (username, firstName, lastName)</td>
+            </tr>
+            <tr>
+                <td>status</td>
+                <td>String</td>
+                <td>Status enum: 'new', 'read', 'replied', 'resolved'</td>
+            </tr>
+            <tr>
+                <td>createdAt</td>
+                <td>Date</td>
+                <td>Creation timestamp</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>5. Routes and Endpoints</h2>
+        
+        <h3>5.1 Index Routes (routes/index.js)</h3>
+        <p>Handles authentication and main pages:</p>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/</code> - Landing page
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/about</code> - About page
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/contact</code> - Contact form (requires login)
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/contact</code> - Submit contact form (requires login)
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/register</code> - Registration form
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/register</code> - Create new user account
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/login</code> - Login form
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/login</code> - Authenticate user
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/logout</code> - Logout user
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/forgot</code> - Password reset request form
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/forgot</code> - Generate password reset token
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/reset/:token</code> - Password reset form
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/reset/:token</code> - Reset password with token
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/users/:id</code> - User profile page
+        </div>
+
+        <h3>5.2 House Routes (routes/houses.js)</h3>
+        <p>Handles property CRUD operations:</p>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses</code> - List all houses (with pagination and search)
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/new</code> - Create new house form (requires login)
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/houses</code> - Create new house (requires login, file upload)
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id</code> - Show house details
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id/edit</code> - Edit house form (requires ownership)
+        </div>
+        <div class="endpoint">
+            <span class="method put">PUT</span> <code>/houses/:id</code> - Update house (requires ownership, file upload)
+        </div>
+        <div class="endpoint">
+            <span class="method delete">DELETE</span> <code>/houses/:id</code> - Delete house (requires ownership)
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/houses/:id/like</code> - Like/unlike house (requires login)
+        </div>
+
+        <h4>Features:</h4>
+        <ul>
+            <li><strong>Pagination:</strong> 8 houses per page</li>
+            <li><strong>Search:</strong> Fuzzy search by name or location</li>
+            <li><strong>File Upload:</strong> Multer handles up to 10 images per property</li>
+            <li><strong>Image Storage:</strong> Images stored in <code>public/uploads/</code> directory</li>
+        </ul>
+
+        <h3>5.3 Comment Routes (routes/comments.js)</h3>
+        <p>Handles comment operations (nested under houses):</p>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id/comments/new</code> - Create comment form (requires login)
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/houses/:id/comments</code> - Create comment (requires login)
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id/comments/:comment_id/edit</code> - Edit comment form (requires ownership)
+        </div>
+        <div class="endpoint">
+            <span class="method put">PUT</span> <code>/houses/:id/comments/:comment_id</code> - Update comment (requires ownership)
+        </div>
+        <div class="endpoint">
+            <span class="method delete">DELETE</span> <code>/houses/:id/comments/:comment_id</code> - Delete comment (requires ownership)
+        </div>
+
+        <h3>5.4 Review Routes (routes/reviews.js)</h3>
+        <p>Handles review operations (nested under houses):</p>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id/reviews</code> - List all reviews for a house
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id/reviews/new</code> - Create review form (requires login, one review per user)
+        </div>
+        <div class="endpoint">
+            <span class="method post">POST</span> <code>/houses/:id/reviews</code> - Create review (requires login, one review per user)
+        </div>
+        <div class="endpoint">
+            <span class="method get">GET</span> <code>/houses/:id/reviews/:review_id/edit</code> - Edit review form (requires ownership)
+        </div>
+        <div class="endpoint">
+            <span class="method put">PUT</span> <code>/houses/:id/reviews/:review_id</code> - Update review (requires ownership)
+        </div>
+        <div class="endpoint">
+            <span class="method delete">DELETE</span> <code>/houses/:id/reviews/:review_id</code> - Delete review (requires ownership)
+        </div>
+
+        <h4>Review Features:</h4>
+        <ul>
+            <li><strong>One Review Per User:</strong> Middleware prevents multiple reviews from same user</li>
+            <li><strong>Rating Calculation:</strong> Average rating automatically calculated and stored in house model</li>
+            <li><strong>Rating Validation:</strong> Rating must be integer between 1-5</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>6. Middleware Functions (middleware/index.js)</h2>
+        
+        <h3>6.1 Authentication Middleware</h3>
+        <h4>isLoggedIn</h4>
+        <p>Checks if user is authenticated. Redirects to login if not authenticated.</p>
+        <pre><code>middlewareObj.isLoggedIn = function (req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+    req.flash("error", "You need to be logged in to do that");
+    res.redirect("/login");
+};</code></pre>
+
+        <h3>6.2 Ownership Middleware</h3>
+        <h4>checkHouseOwnership</h4>
+        <p>Verifies that the authenticated user owns the house before allowing edit/delete operations.</p>
+
+        <h4>checkCommentOwnership</h4>
+        <p>Verifies that the authenticated user owns the comment before allowing edit/delete operations.</p>
+
+        <h4>checkReviewOwnership</h4>
+        <p>Verifies that the authenticated user owns the review before allowing edit/delete operations.</p>
+
+        <h3>6.3 Review Existence Middleware</h3>
+        <h4>checkReviewExistence</h4>
+        <p>Prevents users from creating multiple reviews for the same house. Checks if user already has a review before allowing creation.</p>
+    </div>
+
+    <div class="section">
+        <h2>7. Frontend Views (EJS Templates)</h2>
+        
+        <h3>7.1 Layout Components</h3>
+        <h4>Header (views/partials/header.ejs)</h4>
+        <ul>
+            <li>Modern responsive navigation bar</li>
+            <li>Brand logo (FlexNest)</li>
+            <li>Navigation links (Properties, List Property, About, Contact)</li>
+            <li>User authentication buttons (Login/Sign Up) or user dropdown menu</li>
+            <li>Mobile-responsive hamburger menu</li>
+            <li>Flash message display area</li>
+        </ul>
+
+        <h3>7.2 Main Pages</h3>
+        <h4>Landing Page (views/landing.ejs)</h4>
+        <ul>
+            <li>Welcome message</li>
+            <li>Call-to-action button to view houses</li>
+            <li>Animated slideshow background</li>
+        </ul>
+
+        <h4>House Index (views/houses/index.ejs)</h4>
+        <ul>
+            <li>Hero section with search bar</li>
+            <li>Properties grid display</li>
+            <li>Pagination controls</li>
+            <li>Search functionality</li>
+            <li>Property cards showing: image, name, price, location, bedrooms, bathrooms, rating</li>
+        </ul>
+
+        <h4>House Show (views/houses/show.ejs)</h4>
+        <ul>
+            <li>Image carousel (if multiple images)</li>
+            <li>Property details (price, bedrooms, beds, bathrooms, location)</li>
+            <li>Contact information</li>
+            <li>Description</li>
+            <li>Like button with count</li>
+            <li>Reviews section</li>
+            <li>Comments section</li>
+            <li>Edit/Delete buttons (for owners)</li>
+            <li>Map display (if Mapbox configured)</li>
+        </ul>
+
+        <h3>7.3 Authentication Pages</h3>
+        <h4>Register (views/register.ejs)</h4>
+        <ul>
+            <li>Modern form design with icons</li>
+            <li>Fields: First Name, Last Name, Username, Email, Password</li>
+            <li>Terms and conditions checkbox</li>
+            <li>Link to login page</li>
+        </ul>
+
+        <h4>Login (views/login.ejs)</h4>
+        <ul>
+            <li>Username and password fields</li>
+            <li>Link to registration page</li>
+            <li>Forgot password link</li>
+        </ul>
+
+        <h3>7.4 Forms</h3>
+        <h4>New House Form (views/houses/new.ejs)</h4>
+        <ul>
+            <li>Property name, price, location</li>
+            <li>Bedrooms, beds, bathrooms</li>
+            <li>Description textarea</li>
+            <li>Contact information fields</li>
+            <li>Multiple image upload (up to 10 images)</li>
+        </ul>
+
+        <h4>Contact Form (views/contact.ejs)</h4>
+        <ul>
+            <li>Name, email, subject, message fields</li>
+            <li>Requires user authentication</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>8. Key Features and Functionality</h2>
+        
+        <h3>8.1 User Authentication</h3>
+        <ul>
+            <li><strong>Registration:</strong> Users can create accounts with username, email, and password</li>
+            <li><strong>Login:</strong> Secure authentication using Passport.js</li>
+            <li><strong>Password Reset:</strong> Token-based password reset via email</li>
+            <li><strong>Session Management:</strong> Express-session maintains user sessions</li>
+            <li><strong>User Profiles:</strong> View user profile with their listed properties</li>
+        </ul>
+
+        <h3>8.2 Property Management</h3>
+        <ul>
+            <li><strong>Create Properties:</strong> Users can list rental properties with details</li>
+            <li><strong>Image Upload:</strong> Multiple image support (up to 10 images per property)</li>
+            <li><strong>Search:</strong> Fuzzy search by property name or location</li>
+            <li><strong>Pagination:</strong> 8 properties per page for better performance</li>
+            <li><strong>Edit/Delete:</strong> Property owners can edit or delete their listings</li>
+            <li><strong>Like System:</strong> Users can like properties</li>
+        </ul>
+
+        <h3>8.3 Reviews and Ratings</h3>
+        <ul>
+            <li><strong>Review System:</strong> Users can write reviews with 1-5 star ratings</li>
+            <li><strong>One Review Per User:</strong> Each user can only review a property once</li>
+            <li><strong>Average Rating:</strong> Automatically calculated and displayed</li>
+            <li><strong>Review Management:</strong> Users can edit or delete their own reviews</li>
+        </ul>
+
+        <h3>8.4 Comments</h3>
+        <ul>
+            <li><strong>Comment on Properties:</strong> Users can leave comments on properties</li>
+            <li><strong>Comment Management:</strong> Users can edit or delete their own comments</li>
+            <li><strong>Timestamps:</strong> Comments show creation date using Moment.js</li>
+        </ul>
+
+        <h3>8.5 Contact System</h3>
+        <ul>
+            <li><strong>Contact Form:</strong> Authenticated users can send messages</li>
+            <li><strong>Message Storage:</strong> Messages stored in database with user information</li>
+            <li><strong>Status Tracking:</strong> Messages have status (new, read, replied, resolved)</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>9. Security Features</h2>
+        <ul>
+            <li><strong>Password Hashing:</strong> Passport-local-mongoose handles password hashing</li>
+            <li><strong>Session Security:</strong> Secret session key for session encryption</li>
+            <li><strong>Ownership Verification:</strong> Middleware ensures users can only edit/delete their own content</li>
+            <li><strong>Authentication Required:</strong> Protected routes require user login</li>
+            <li><strong>File Upload Validation:</strong> Only image files accepted (jpg, jpeg, png, gif)</li>
+            <li><strong>Password Reset Security:</strong> Time-limited tokens for password reset</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>10. Dependencies (package.json)</h2>
+        <table>
+            <tr>
+                <th>Package</th>
+                <th>Version</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>express</td>
+                <td>^4.17.1</td>
+                <td>Web framework</td>
+            </tr>
+            <tr>
+                <td>mongoose</td>
+                <td>^5.6.7</td>
+                <td>MongoDB ODM</td>
+            </tr>
+            <tr>
+                <td>ejs</td>
+                <td>^2.6.2</td>
+                <td>Templating engine</td>
+            </tr>
+            <tr>
+                <td>passport</td>
+                <td>^0.4.0</td>
+                <td>Authentication middleware</td>
+            </tr>
+            <tr>
+                <td>passport-local</td>
+                <td>^1.0.0</td>
+                <td>Local authentication strategy</td>
+            </tr>
+            <tr>
+                <td>passport-local-mongoose</td>
+                <td>^5.0.1</td>
+                <td>User authentication plugin</td>
+            </tr>
+            <tr>
+                <td>express-session</td>
+                <td>^1.16.2</td>
+                <td>Session management</td>
+            </tr>
+            <tr>
+                <td>connect-flash</td>
+                <td>^0.1.1</td>
+                <td>Flash messages</td>
+            </tr>
+            <tr>
+                <td>body-parser</td>
+                <td>^1.19.0</td>
+                <td>Request body parsing</td>
+            </tr>
+            <tr>
+                <td>method-override</td>
+                <td>^3.0.0</td>
+                <td>HTTP method override</td>
+            </tr>
+            <tr>
+                <td>multer</td>
+                <td>^1.4.2</td>
+                <td>File upload handling</td>
+            </tr>
+            <tr>
+                <td>moment</td>
+                <td>^2.24.0</td>
+                <td>Date formatting</td>
+            </tr>
+            <tr>
+                <td>nodemailer</td>
+                <td>^6.3.0</td>
+                <td>Email sending</td>
+            </tr>
+            <tr>
+                <td>async</td>
+                <td>^3.1.0</td>
+                <td>Async utilities</td>
+            </tr>
+            <tr>
+                <td>dotenv</td>
+                <td>^8.6.0</td>
+                <td>Environment variables</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>11. File Upload System</h2>
+        <h3>11.1 Multer Configuration</h3>
+        <ul>
+            <li><strong>Storage:</strong> Disk storage in <code>public/uploads/</code> directory</li>
+            <li><strong>File Naming:</strong> Timestamp + original filename</li>
+            <li><strong>File Filter:</strong> Only accepts image files (jpg, jpeg, png, gif)</li>
+            <li><strong>Multiple Files:</strong> Supports up to 10 images per property</li>
+        </ul>
+
+        <h3>11.2 Image Handling</h3>
+        <ul>
+            <li>Images stored locally in <code>public/uploads/</code></li>
+            <li>First image set as main image for backward compatibility</li>
+            <li>Image paths stored as array in database</li>
+            <li>Carousel display for multiple images</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>12. Database Relationships</h2>
+        <h3>12.1 User Relationships</h3>
+        <ul>
+            <li>Users can own multiple houses (one-to-many)</li>
+            <li>Users can write multiple comments (one-to-many)</li>
+            <li>Users can write multiple reviews (one-to-many)</li>
+            <li>Users can like multiple houses (many-to-many)</li>
+            <li>Users can submit multiple contact messages (one-to-many)</li>
+        </ul>
+
+        <h3>12.2 House Relationships</h3>
+        <ul>
+            <li>Each house belongs to one user (many-to-one)</li>
+            <li>Each house can have multiple comments (one-to-many)</li>
+            <li>Each house can have multiple reviews (one-to-many)</li>
+            <li>Each house can be liked by multiple users (many-to-many)</li>
+            <li>House stores average rating calculated from reviews</li>
+        </ul>
+
+        <h3>12.3 Comment Relationships</h3>
+        <ul>
+            <li>Each comment belongs to one house (many-to-one)</li>
+            <li>Each comment belongs to one user (many-to-one)</li>
+        </ul>
+
+        <h3>12.4 Review Relationships</h3>
+        <ul>
+            <li>Each review belongs to one house (many-to-one)</li>
+            <li>Each review belongs to one user (many-to-one)</li>
+            <li>One review per user per house (enforced by middleware)</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>13. Helper Functions</h2>
+        
+        <h3>13.1 Rating Calculation (routes/reviews.js)</h3>
+        <pre><code>function calculateAverage(reviews) {
+    if (reviews.length === 0) {
+        return 0;
+    }
+    var sum = 0;
+    reviews.forEach(function (element) {
+        sum += element.rating;
+    });
+    return sum / reviews.length;
+}</code></pre>
+        <p>Calculates the average rating from all reviews for a house.</p>
+
+        <h3>13.2 Search Regex Escape (routes/houses.js)</h3>
+        <pre><code>function escapeRegex(text) {
+    return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+}</code></pre>
+        <p>Escapes special regex characters in search queries to prevent errors.</p>
+    </div>
+
+    <div class="section">
+        <h2>14. Error Handling</h2>
+        <ul>
+            <li><strong>Flash Messages:</strong> Error and success messages displayed to users</li>
+            <li><strong>Error Redirects:</strong> Errors redirect back or to appropriate pages</li>
+            <li><strong>Validation:</strong> Form validation on both client and server side</li>
+            <li><strong>Database Errors:</strong> Handled with try-catch and error messages</li>
+            <li><strong>File Upload Errors:</strong> Validates file types and handles upload failures</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>15. Running the Application</h2>
+        <h3>15.1 Prerequisites</h3>
+        <ul>
+            <li>Node.js installed</li>
+            <li>MongoDB installed and running</li>
+            <li>npm package manager</li>
+        </ul>
+
+        <h3>15.2 Installation Steps</h3>
+        <ol>
+            <li>Install dependencies: <code>npm install</code></li>
+            <li>Start MongoDB: <code>mongod</code></li>
+            <li>Create <code>.env</code> file (if needed for environment variables)</li>
+            <li>Run the application: <code>npm start</code> or <code>node app.js</code></li>
+            <li>Access at: <code>http://localhost:3000</code></li>
+        </ol>
+
+        <h3>15.3 Database Setup</h3>
+        <p>The application connects to MongoDB database named "rent_a_house" at <code>mongodb://localhost:27017/rent_a_house</code></p>
+    </div>
+
+    <div class="section">
+        <h2>16. Future Enhancements</h2>
+        <div class="highlight">
+            <p><strong>Potential Improvements:</strong></p>
+            <ul>
+                <li>Cloud image storage (Cloudinary integration already in dependencies)</li>
+                <li>Email notifications for new messages/reviews</li>
+                <li>Advanced search filters (price range, bedrooms, etc.)</li>
+                <li>Favorites/Wishlist functionality</li>
+                <li>Admin dashboard for managing properties and users</li>
+                <li>Real-time chat between users</li>
+                <li>Payment integration for booking</li>
+                <li>Google Maps integration for location display</li>
+                <li>Social media sharing</li>
+                <li>Mobile app development</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>17. Conclusion</h2>
+        <p>The Rent-A-House (FlexNest) application is a comprehensive rental property management system built with modern web technologies. It provides a complete solution for users to list, search, and manage rental properties with features including authentication, reviews, comments, and contact management. The application follows RESTful routing conventions and implements proper security measures for user data and content ownership.</p>
+        
+        <p>The codebase is well-structured with separation of concerns (models, routes, views, middleware) and uses industry-standard libraries for authentication, database operations, and file handling. The application is scalable and can be extended with additional features as needed.</p>
+    </div>
+
+    <footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #ecf0f1; text-align: center; color: #666;">
+        <p>Documentation generated for Rent-A-House Project</p>
+        <p>Last Updated: 2024</p>
+    </footer>
+</body>
+</html>
+

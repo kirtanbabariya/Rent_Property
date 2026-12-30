@@ -1,0 +1,54 @@
+<% include ../partials/header %>
+
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        <h2><i class="fas fa-inbox"></i> Booking Requests</h2>
+        <p style="color:#666;">Requests for your properties.</p>
+        <hr>
+
+        <% if (!bookings || bookings.length === 0) { %>
+            <div class="alert alert-info">No booking requests yet.</div>
+        <% } else { %>
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Dates</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% bookings.forEach(function(b){ %>
+                        <tr>
+                            <td>
+                                <% if (b.house) { %>
+                                    <a href="/houses/<%= b.house._id %>"><%= b.house.name %></a>
+                                <% } else { %>
+                                    <em>Deleted house</em>
+                                <% } %>
+                            </td>
+                            <td><%= (b.fullName || (b.customer && b.customer.username)) %></td>
+                            <td><%= b.phone %></td>
+                            <td>
+                                <%= new Date(b.startDate).toDateString() %> - <%= new Date(b.endDate).toDateString() %>
+                            </td>
+                            <td><span class="label label-default"><%= b.status %></span></td>
+                            <td><%= new Date(b.createdAt).toDateString() %></td>
+                        </tr>
+                        <% if (b.message) { %>
+                        <tr>
+                            <td colspan="6"><strong>Message:</strong> <%= b.message %></td>
+                        </tr>
+                        <% } %>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</div>
+
+<% include ../partials/footer %>
+

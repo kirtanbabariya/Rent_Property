@@ -1,0 +1,128 @@
+<% include ../partials/header %>
+
+<div class="row">
+    <div class="col-md-8 col-md-offset-2">
+        <div class="thumbnail">
+            <div class="caption-full">
+                <h3><i class="fas fa-credit-card"></i> Payment</h3>
+                <p style="color:#666;">Pay securely using Razorpay.</p>
+                <hr>
+
+                <div class="well">
+                    <h4 style="margin-top:0;">Order summary</h4>
+                    <p><strong>Property:</strong> <%= house.name %></p>
+                    <p><strong>Monthly rent:</strong> ₹ <%= house.price %></p>
+                    <p><strong>Address:</strong> <%= house.location %></p>
+                </div>
+
+                <% if (!razorpayKeyId) { %>
+                    <div class="alert alert-danger">
+                        Razorpay is not configured. Add <strong>RAZORPAY_KEY_ID</strong> and <strong>RAZORPAY_KEY_SECRET</strong> in your <code>.env</code>.
+                    </div>
+                <% } %>
+
+                <form id="rzp-form">
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
+                        <input id="fullName" class="form-control" name="fullName" type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" class="form-control" name="email" type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input id="amount" class="form-control" name="amount" type="number" min="1" value="<%= house.price %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note">Note (optional)</label>
+                        <input id="note" class="form-control" name="note" type="text" placeholder="e.g. 1 month advance">
+                    </div>
+
+                    <div class="form-group">
+                        <button id="payBtn" type="button" class="btn btn-success btn-lg" <%= razorpayKeyId ? "" : "disabled" %>>
+                            <i class="fas fa-lock"></i> Pay Now
+                        </button>
+                        <a class="btn btn-default btn-lg" href="/houses/<%= house._id %>">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    (function () {
+        var keyId = "<%= razorpayKeyId %>";
+        if (!keyId) return;
+
+        var payBtn = document.getElementById('payBtn');
+        if (!payBtn) return;
+
+        payBtn.addEventListener('click', async function () {
+            var fullName = document.getElementById('fullName').value;
+            var email = document.getElementById('email').value;
+            var amount = document.getElementById('amount').value;
+            var note = document.getElementById('note').value;
+
+            payBtn.disabled = true;
+
+            try {
+                var resp = await fetch("/houses/<%= house._id %>/payment/order", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: "amount=" + encodeURIComponent(amount)
+                });
+                var data = await resp.json();
+                if (!resp.ok) throw new Error(data && data.error ? data.error : "Order create failed");
+
+                var options = {
+                    key: keyId,
+                    amount: data.amount,
+                    currency: data.currency,
+                    name: "FlexNest",
+                    description: "House Rent Payment",
+                    order_id: data.orderId,
+                    notes: { note: note || "" },
+                    prefill: { name: fullName || "", email: email || "" },
+                    handler: function (response) {
+                        var form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = "/houses/<%= house._id %>/payment/verify";
+
+                        function add(name, value) {
+                            var input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = name;
+                            input.value = value;
+                            form.appendChild(input);
+                        }
+
+                        add('razorpay_payment_id', response.razorpay_payment_id);
+                        add('razorpay_order_id', response.razorpay_order_id);
+                        add('razorpay_signature', response.razorpay_signature);
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                };
+
+                var rzp = new Razorpay(options);
+                rzp.on('payment.failed', function () {
+                    window.location.href = "/houses/<%= house._id %>/payment";
+                });
+                rzp.open();
+            } catch (e) {
+                alert(e.message || "Payment init failed");
+            } finally {
+                payBtn.disabled = false;
+            }
+        });
+    })();
+</script>
+
+<% include ../partials/footer %>
+

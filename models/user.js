@@ -1,0 +1,32 @@
+var mongoose = require("mongoose");
+var passportLocalMongoose = require("passport-local-mongoose");
+
+
+// USER -username, password
+var userSchema = new mongoose.Schema({
+    username: {
+        type: String,
+        unique: true,
+        required: true
+    },
+    password: String,
+    avatar: String,
+    firstName: String,
+    lastName: String,
+    email: {
+        type: String,
+        unique: true,
+        required: true
+    },
+    role: {
+        type: String,
+        enum: ['customer', 'owner'],
+        default: 'customer'
+    },
+    resetPasswordToken: String,
+    resetPasswordExpires: Date
+});
+
+userSchema.plugin(passportLocalMongoose);
+
+module.exports = mongoose.model("User", userSchema);
